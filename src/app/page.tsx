@@ -1,65 +1,192 @@
 import Image from "next/image";
+import Link from "next/link";
+import ContactForm from "@/components/ContactForm";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <>
+      {/* Hero Banner */}
+      <section className="relative w-full h-[550px] md:h-[700px]">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/images/hero-banner.jpg"
+          alt="Cat and dog together"
+          fill
+          className="object-cover object-bottom"
           priority
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+        <div className="absolute inset-0 flex items-start justify-center pt-1 md:pt-2">
+          <h1 className="text-3xl md:text-5xl font-normal text-white text-center tracking-wider leading-tight">
+            CANINE AND FELINE
+            <br />
+            NUTRITION
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+      </section>
+
+      {/* Services Section */}
+      <section className="py-16 px-4 max-w-6xl mx-auto">
+        <h2 className="text-6xl text-teal text-center font-light mb-12">Services</h2>
+        <p className="text-2xl font-semibold text-gray-800 mb-10 tracking-wider md:w-1/3 text-center">WHAT WE DO:</p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {/* Online Nutrition */}
+          <div className="text-center">
+            <div className="w-40 h-40 mx-auto rounded-full overflow-hidden mb-6">
+              <Image
+                src="/images/online-nutrition.jpg"
+                alt="Online Nutrition"
+                width={160}
+                height={160}
+                className="object-cover w-full h-full"
+              />
+            </div>
+            <h3 className="text-lg font-semibold text-teal italic mb-3">Online Nutrition</h3>
+            <p className="text-sm text-gray-600 mb-4">
+              Tailored diets for your pet health and your needs
+            </p>
+            <ul className="text-sm text-gray-700 text-left max-w-xs mx-auto space-y-1 mb-4">
+              <li>&bull; Homemade diets (cooked and raw)</li>
+              <li>&bull; Commercial diets (kibble/can diet)</li>
+              <li>&bull; Mixed diets (homemade and commercial)</li>
+            </ul>
+            <p className="text-sm text-gray-700 text-left max-w-xs mx-auto mb-1">
+              These diets are meant for:
+            </p>
+            <ul className="text-sm text-gray-700 text-left max-w-xs mx-auto space-y-1 mb-4">
+              <li>- Healthy adults dogs/cats</li>
+              <li>- Growing puppies/kittens</li>
+            </ul>
+            <Link href="/services" className="text-base font-semibold underline tracking-wider hover:opacity-80" style={{ color: "var(--color-teal)" }}>
+              MORE
+            </Link>
+          </div>
+
+          {/* Clinical Diets */}
+          <div className="text-center">
+            <div className="w-40 h-40 mx-auto rounded-full overflow-hidden mb-6">
+              <Image
+                src="/images/clinical-diets.jpg"
+                alt="Clinical Diets"
+                width={160}
+                height={160}
+                className="object-cover w-full h-full"
+              />
+            </div>
+            <h3 className="text-lg font-semibold text-teal italic mb-3">Clinical Diets</h3>
+            <p className="text-sm text-gray-600 mb-4">
+              Nutritional management of responsive disorders in dogs and cats:
+            </p>
+            <p className="text-sm text-gray-700 max-w-xs mx-auto mb-4">
+              Obesity, Diabetes, Urolithiasis, Dermatoses, Chronic Kidney Failure,
+              Cancer, Hepatic lipidosis, Heart diseases, Gastrointestinal diseases,
+              Skeletal disorders
+            </p>
+            <Link href="/services" className="text-base font-semibold underline tracking-wider hover:opacity-80" style={{ color: "var(--color-teal)" }}>
+              MORE
+            </Link>
+          </div>
+
+          {/* Animal's Health */}
+          <div className="text-center">
+            <div className="w-40 h-40 mx-auto rounded-full overflow-hidden mb-6">
+              <Image
+                src="/images/animal-health.jpg"
+                alt="Animal's Health"
+                width={160}
+                height={160}
+                className="object-cover w-full h-full"
+              />
+            </div>
+            <h3 className="text-lg font-semibold text-teal italic mb-3">Animal&apos;s Health</h3>
+            <p className="text-sm text-gray-600 mb-4">
+              Articles, easy recipes and useful material.
+            </p>
+            <p className="text-sm text-gray-700 max-w-xs mx-auto mb-4">
+              Learn and understand how to improve your dog and cat&apos;s health through nutrition
+            </p>
+            <Link href="/services" className="text-base font-semibold underline tracking-wider hover:opacity-80" style={{ color: "var(--color-teal)" }}>
+              MORE
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-16 px-4 max-w-6xl mx-auto">
+        <h2 className="text-6xl text-teal text-center font-light mb-12">About</h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+          <div>
+            <blockquote className="text-gray-700 italic leading-relaxed mb-6">
+              <p className="mb-4">
+                I truly believe it is never too late to make a change, to learn and to
+                give your pet the best chance they have through nutrition.
+              </p>
+              <p>
+                Food is life, making the right diet choices and learning what is more
+                appropriate to be fed to our loved one&apos;s is an amazing journey.
+              </p>
+            </blockquote>
+            <div className="mt-6">
+              <p className="text-teal font-semibold">Alice Piras</p>
+              <p className="text-sm text-gray-600 italic">Canine and Feline Nutritionist</p>
+              <p className="text-sm text-gray-600">Alro Vita Diet</p>
+            </div>
+            <Link
+              href="/about"
+              className="more-info-btn inline-block mt-8 px-8 py-3 rounded-full text-sm font-medium transition-colors"
+            >
+              Learn more about Alro Vita Diet
+            </Link>
+          </div>
+          <div className="flex justify-center">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/images/alice-robin.jpg"
+              alt="Alice Piras with Robin"
+              width={500}
+              height={400}
+              className="rounded-lg object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Online Consultation Section */}
+      <section className="bg-gray-100 py-16">
+        <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div className="flex justify-center">
+            <Image
+              src="/images/dog-bowl.png"
+              alt="Fresh pet food bowl"
+              width={500}
+              height={400}
+              className="rounded-lg object-cover"
+            />
+          </div>
+          <div className="text-center">
+            <h3 className="text-2xl font-semibold text-gray-800 mb-2">Online Consultation</h3>
+            <div className="w-full h-[3px] mb-6" style={{ backgroundColor: "var(--color-teal)" }}></div>
+            <div className="flex justify-center mb-6">
+              <Image
+                src="/images/laptop.jpg"
+                alt="Online consultation"
+                width={300}
+                height={200}
+                className="object-contain"
+              />
+            </div>
+            <Link
+              href="/contact"
+              className="more-info-btn inline-block px-10 py-3 rounded-full text-lg font-medium transition-colors"
+            >
+              More info
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Form Section */}
+      <ContactForm />
+    </>
   );
 }
